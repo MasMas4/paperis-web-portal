@@ -1,0 +1,157 @@
+.notfound-section {
+  min-height: calc(100vh - 220px);
+  display: grid;
+  place-items: center;
+  padding-block: var(--space-6);
+}
+
+.notfound-section > .container {
+  display: flex;
+  justify-content: center;
+}
+
+.notfound-center-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.notfound-card {
+  width: min(100%, 660px);
+  padding: var(--space-8) var(--space-6);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.notfound-visual {
+  position: relative;
+  margin-bottom: var(--space-5);
+  display: flex;
+  justify-content: center;
+}
+
+.notfound-halo {
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(197, 147, 173, 0.22), transparent 68%);
+}
+
+@keyframes haloPulse {
+  from {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.notfound-sheet {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 340px);
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: rgba(18, 18, 24, 0.9);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid var(--border-glass-strong);
+  box-shadow: var(--shadow-card);
+  animation: sheetFloat 5.2s ease-in-out infinite;
+}
+
+@keyframes sheetFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1.2deg);
+  }
+}
+
+.notfound-sheet__corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(225deg, rgba(244, 236, 214, 0.25) 45%, rgba(244, 236, 214, 0.06) 50%);
+  border-bottom-left-radius: 12px;
+}
+
+.notfound-sheet__code {
+  font-size: clamp(58px, 7vw, 84px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--cream);
+}
+
+.notfound-sheet__hand {
+  margin-top: var(--space-2);
+  font-family: var(--font-hand);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--cream);
+}
+
+.notfound-squiggle {
+  margin-top: var(--space-3);
+  width: 210px;
+  max-width: 100%;
+  color: var(--rose-mist);
+}
+
+.notfound-squiggle__path {
+  stroke-dasharray: 290;
+  stroke-dashoffset: 290;
+  animation: drawInk 3.2s var(--ease-smooth) infinite;
+}
+
+@keyframes drawInk {
+  0% {
+    stroke-dashoffset: 290;
+    opacity: 0.5;
+  }
+  55%,
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -290;
+    opacity: 0.4;
+  }
+}
+
+.notfound-card h1 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.18;
+}
+
+.notfound-card p {
+  margin: 0 0 var(--space-5);
+  max-width: 480px;
+  color: var(--text-secondary);
+}
+
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+@media (max-width: 640px) {
+  .notfound-card {
+    padding: var(--space-6) var(--space-4);
+  }
+}

@@ -1,0 +1,80 @@
+/*
+  Дизайн-токены проекта Paperis (Obsidian + Platinum + Dusty Mauve).
+  Строго без оранжевого, синего и зелёного цветов.
+*/
+
+:root {
+  /* Базовые поверхности (Obsidian Carbon) */
+  --bg-page: #0A0A0D;
+  --bg-navy: #121216;
+  --bg-navy-deep: #08080A;
+  --bg-elevated: #191920;
+
+  /* Чистое дымчатое стекло */
+  --bg-glass: rgba(255, 255, 255, 0.055);
+  --bg-glass-hover: rgba(255, 255, 255, 0.095);
+  --bg-glass-strong: rgba(18, 18, 24, 0.78);
+  --bg-surface: rgba(255, 255, 255, 0.055);
+  --bg-surface-muted: rgba(255, 255, 255, 0.09);
+  --bg-dark: #101014;
+
+  /* Текст высокой контрастности (Alabaster / Platinum) */
+  --cream: #F4F4F6;
+  --text-primary: #F4F4F6;
+  --text-secondary: #A2A3AE;
+  --text-muted: #8B8C98;
+  --text-on-dark: #F4F4F6;
+  --text-on-dark-muted: #A2A3AE;
+
+  /* Платиновые и пыльно-лиловые акценты */
+  --burgundy: #2A252E;
+  --burgundy-light: #3A3240;
+  --rose-mist: #D8B4C6;
+  --accent-spark: #C593AD;
+  --burgundy-soft: rgba(197, 147, 173, 0.14);
+  --burgundy-glow: rgba(197, 147, 173, 0.24);
+  --accent-ink: #F4F4F6;
+  --accent-ice: #FFFFFF;
+  --accent-soft: rgba(255, 255, 255, 0.11);
+  --accent-mint: #D8B4C6;
+  --accent-mint-soft: rgba(216, 180, 198, 0.14);
+  --danger: #E06C88;
+  --danger-soft: rgba(224, 108, 136, 0.16);
+
+  /* Стеклянные границы, блики и тени */
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-glass: rgba(255, 255, 255, 0.14);
+  --border-glass-strong: rgba(255, 255, 255, 0.24);
+  --glass-highlight: inset 0 0.5px 0 rgba(255, 255, 255, 0.28);
+  --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.38);
+  --shadow-card: 0 24px 56px rgba(0, 0, 0, 0.52);
+  --shadow-glass: 0 18px 46px rgba(0, 0, 0, 0.44);
+
+  /* Типографика */
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', cursive, sans-serif;
+  --font-editorial: 'Bodoni MT', 'Didot', 'Palatino Linotype', Georgia, serif;
+
+  /* Модульная шкала отступов */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-8: 40px;
+  --space-10: 56px;
+  --space-12: 80px;
+
+  /* Концентрические скругления iOS / iPadOS (R_inner = R_outer - padding) */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Плавные переходы */
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 260ms;
+  --duration-base: 420ms;
+  --duration-slow: 680ms;
+}

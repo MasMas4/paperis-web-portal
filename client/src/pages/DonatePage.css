@@ -1,0 +1,44 @@
+.donate-hero {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+}
+
+.donate-grid {
+  margin-top: var(--space-5);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.donate-card {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.donate-card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.donate-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .donate-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .donate-hero {
+    padding: var(--space-4);
+  }
+}

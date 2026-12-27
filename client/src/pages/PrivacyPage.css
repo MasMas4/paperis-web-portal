@@ -1,0 +1,71 @@
+.privacy-hero {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+}
+
+.privacy-steps-grid {
+  margin-top: var(--space-5);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.privacy-step-card {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.privacy-step-num {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-ice);
+  line-height: 1;
+}
+
+.privacy-step-card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.privacy-step-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.privacy-cta {
+  margin-top: var(--space-5);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.privacy-cta h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.privacy-cta p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .privacy-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .privacy-hero,
+  .privacy-cta {
+    padding: var(--space-4);
+  }
+}

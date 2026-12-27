@@ -1,0 +1,613 @@
+.ipad-stage {
+  position: relative;
+  width: 100%;
+  padding-block: var(--space-1);
+}
+
+.ipad-glow {
+  position: absolute;
+  inset: -4% 2% -10% 2%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 255, 255, 0.08),
+    rgba(197, 147, 173, 0.1) 52%,
+    transparent 72%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Внешний алюминиевый корпус iPad Pro */
+.ipad-chassis {
+  position: relative;
+  z-index: 1;
+  padding: 4px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(110, 115, 128, 0.22), rgba(255, 255, 255, 0.16));
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+}
+
+/* Аппаратные кнопки корпуса */
+.ipad-btn {
+  position: absolute;
+  background: rgba(244, 236, 214, 0.45);
+  border-radius: 2px;
+}
+
+.ipad-btn--power {
+  top: -2px;
+  left: 44px;
+  width: 34px;
+  height: 3px;
+}
+
+.ipad-btn--vol-up {
+  top: 56px;
+  right: -2px;
+  width: 3px;
+  height: 28px;
+}
+
+.ipad-btn--vol-down {
+  top: 92px;
+  right: -2px;
+  width: 3px;
+  height: 28px;
+}
+
+/* Симметричная чёрная рамка дисплея */
+.ipad-bezel {
+  background: #0B111A;
+  border-radius: 24px;
+  padding: 10px;
+}
+
+.ipad-camera-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ipad-sensor {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(244, 236, 214, 0.16);
+}
+
+.ipad-lens {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #4A6A94, #090F18 70%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Экран iPadOS */
+.ipad-screen {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #13151B;
+  display: flex;
+  flex-direction: column;
+  min-height: 410px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  user-select: none;
+  transition: background-image var(--duration-base) var(--ease-smooth);
+}
+
+.ipad-screen--dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.ipad-screen--grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Строка статуса iPadOS с кнопками окна */
+.ipados-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(244, 244, 246, 0.85);
+}
+
+.ipados-status-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ipados-traffic-lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tl-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.tl-dot--close { background: #FF5F57; }
+.tl-dot--min { background: #FEBC2E; }
+.tl-dot--max { background: #28C840; }
+
+.ipados-status-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ipados-battery {
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(244, 236, 214, 0.45);
+  font-size: 10px;
+}
+
+/* Основная сетка приложения внутри iPad */
+.ipados-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 184px 1fr;
+  gap: 10px;
+  padding: 6px 12px 10px;
+}
+
+/* Парящий сайдбар в стиле iOS Liquid Glass */
+.ipados-glass-sidebar {
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.085);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.38), 0 10px 26px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ipados-sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--cream);
+}
+
+.ipados-offline-pill {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-mint-soft);
+  color: var(--accent-mint);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ipados-folder-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Вертикальная капля Liquid Glass для активной папки */
+.ipados-folder-slider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.42), 0 4px 14px rgba(0, 0, 0, 0.24);
+  pointer-events: none;
+  transition:
+    transform 440ms cubic-bezier(0.32, 1.12, 0.36, 1),
+    height 440ms cubic-bezier(0.32, 1.12, 0.36, 1);
+}
+
+.ipados-folder-row {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 9px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 240ms ease;
+}
+
+.ipados-folder-row.is-active {
+  color: var(--cream);
+  font-weight: 700;
+}
+
+.ipados-folder-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ipados-folder-count {
+  font-size: 11px;
+  opacity: 0.78;
+}
+
+.ipados-faceid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ipados-faceid-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-mint);
+  box-shadow: 0 0 8px rgba(216, 180, 198, 0.75);
+}
+
+/* Правый холст */
+.ipados-canvas {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 4px 2px;
+  text-align: left;
+}
+
+/* Ряд панелей Liquid Glass: инструменты + настройки пера */
+.ipados-toolbars-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ipados-liquid-toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  width: fit-content;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.3), 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Горизонтальная капля Liquid Glass для верхнего меню планшета */
+.ipados-toolbar-slider {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.45), 0 4px 12px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  transition:
+    transform 440ms cubic-bezier(0.32, 1.12, 0.36, 1),
+    width 440ms cubic-bezier(0.32, 1.12, 0.36, 1);
+}
+
+.ipados-pencil-settings {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.35);
+}
+
+.pencil-widths,
+.pencil-colors {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pencil-width-btn {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pencil-width-btn span {
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.pencil-width-btn.is-selected {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.pencil-divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.pencil-color-btn {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  transition: transform 180ms ease;
+}
+
+.pencil-color-btn.is-selected {
+  transform: scale(1.22);
+  border-color: #FFFFFF;
+}
+
+.ipados-liquid-toolbar button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 240ms ease;
+}
+
+.ipados-liquid-toolbar button.is-active {
+  color: var(--cream);
+  font-weight: 700;
+}
+
+.ipados-note-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ipados-note-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.ipados-handwriting-wrap {
+  animation: handFade var(--duration-base) var(--ease-smooth);
+}
+
+@keyframes handFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ipados-note-hand {
+  margin: 0;
+  min-height: 92px;
+  white-space: pre-line;
+  font-family: var(--font-hand);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--cream);
+}
+
+.ipados-pencil-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 4px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: var(--rose-mist);
+  box-shadow: 0 0 10px rgba(212, 138, 160, 0.9);
+}
+
+.ipados-live-stroke {
+  width: 210px;
+  max-width: 100%;
+  margin-top: 2px;
+  color: var(--rose-mist);
+}
+
+.ipados-live-stroke__path {
+  stroke-dasharray: 270;
+  stroke-dashoffset: 270;
+  animation: drawPencil 2.8s var(--ease-smooth) forwards;
+}
+
+@keyframes drawPencil {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ipados-answer-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(244, 236, 214, 0.08);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 236, 214, 0.18);
+  transition: all var(--duration-base) var(--ease-smooth);
+}
+
+.ipados-answer-card.is-active {
+  background: rgba(197, 147, 173, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ipados-answer-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.ipados-pdf-badge {
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--cream);
+  color: var(--burgundy);
+  font-size: 10px;
+}
+
+.ipados-answer-card p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.ipados-step-bar {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: fit-content;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ipados-step-slider {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+  transition:
+    transform 420ms cubic-bezier(0.32, 1.12, 0.36, 1),
+    width 420ms cubic-bezier(0.32, 1.12, 0.36, 1);
+}
+
+.ipados-step-pill {
+  position: relative;
+  z-index: 1;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 260ms ease;
+}
+
+.ipados-step-pill.is-active {
+  color: var(--cream);
+  font-weight: 700;
+}
+
+/* Полоса Home Indicator iPadOS */
+.ipados-home-indicator {
+  width: 110px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(244, 236, 214, 0.4);
+  margin: 4px auto 7px;
+}
+
+@media (max-width: 640px) {
+  .ipad-chassis {
+    border-radius: 24px;
+  }
+
+  .ipad-bezel {
+    padding: 9px;
+    border-radius: 20px;
+  }
+
+  .ipados-body {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .ipados-folder-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .ipados-folder-slider {
+    display: none;
+  }
+
+  .ipados-folder-row {
+    width: auto;
+  }
+
+  .ipados-folder-row.is-active {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .ipados-note-hand {
+    font-size: 21px;
+  }
+}
